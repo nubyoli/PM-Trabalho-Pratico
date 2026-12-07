@@ -7,15 +7,22 @@ import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.hamcrest.Matchers.containsString;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:testeInternacao")
+@AutoConfigureMockMvc
 @Transactional
 class InternacaoServiceTest {
+    @Autowired MockMvc mvc;
     @Autowired EntityManager banco;
     @Autowired InternacaoService internacoes;
     @Autowired QuartoService quartos;
@@ -52,6 +59,30 @@ class InternacaoServiceTest {
         assertEquals(LocalDate.of(2026, 10, 1), registro.getDataEntrada());
         assertEquals(LocalDate.of(2026, 10, 2), registro.getDataEfetAlta());
         assertTrue(registro.getQuarto().possuiVaga());
+    }
+
+    @Test
+    void registraEntradaEAltaPelosFormularios() throws Exception {
+        Internacao anterior = internar();
+        internacoes.registrarAlta(anterior.getId(), anterior.getDataEntrada());
+        mvc.perform(get("/telas/internacoes"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Paciente teste")));
+        mvc.perform(post("/telas/internacoes")
+                        .param("pacienteId", anterior.getPaciente().getId().toString())
+                        .param("profissionalId", anterior.getProfissional().getId().toString())
+                        .param("quartoId", anterior.getQuarto().getId().toString())
+                        .param("dataEntrada", "2026-10-04").param("dataPrevistaAlta", "2026-10-06"))
+                .andExpect(redirectedUrl("/telas/internacoes"))
+                .andExpect(flash().attributeExists("mensagem"));
+        Internacao ativa = internacoes.listar(true).get(0);
+        mvc.perform(get("/telas/internacoes"))
+                .andExpect(content().string(containsString("Registrar alta")));
+        mvc.perform(post("/telas/internacoes/{id}/alta", ativa.getId()).param("dataAlta", "2026-10-05"))
+                .andExpect(flash().attributeExists("mensagem"));
+        assertTrue(ativa.getQuarto().possuiVaga());
+        mvc.perform(get("/telas/internacoes"))
+                .andExpect(content().string(containsString("05/10/2026")));
     }
 
     private Internacao internar() {

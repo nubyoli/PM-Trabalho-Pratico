@@ -69,6 +69,7 @@ public class InternacaoService {
     @Transactional
     public Internacao registrarAlta(Long id, LocalDate dataAlta) {
         Internacao internacao = buscar(id);
+        entityManager.flush();
         entityManager.refresh(internacao, LockModeType.PESSIMISTIC_WRITE);
         entityManager.refresh(internacao.getQuarto(), LockModeType.PESSIMISTIC_WRITE);
         internacao.registrarAlta(dataAlta);

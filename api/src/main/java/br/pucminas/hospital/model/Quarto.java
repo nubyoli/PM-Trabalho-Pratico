@@ -1,5 +1,6 @@
 package br.pucminas.hospital.model;
 
+import br.pucminas.hospital.exception.QuartoSemVagasException;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -47,7 +48,7 @@ public class Quarto {
             throw new IllegalStateException(paciente.getNome() + " já está no quarto " + numIdentificacao + ".");
         }
         if (!possuiVaga()) {
-            throw new IllegalStateException("O quarto " + numIdentificacao + " atingiu a capacidade máxima.");
+            throw new QuartoSemVagasException(numIdentificacao);
         }
         pacientesHospitalizados.add(paciente);
         situacao = possuiVaga() ? SituacaoQuarto.DISPONIVEL : SituacaoQuarto.OCUPADO;

@@ -46,8 +46,8 @@ public class Internacao extends Atendimento {
         if (dataAlta == null || dataAlta.isBefore(dataEntrada)) {
             throw new IllegalArgumentException("Informe uma data de alta igual ou posterior à data de entrada.");
         }
-        dataEfetAlta = dataAlta;
         quarto.liberar(getPaciente());
+        dataEfetAlta = dataAlta;
     }
 
     public boolean estaAtiva() {

@@ -83,6 +83,7 @@
               <option>Realizada</option>
               <option>Cancelada</option>
               <option>Internação ativa</option>
+              <option>Alta registrada</option>
             </select>
           </div>
         </form>
@@ -119,15 +120,6 @@
                 <td><a href="detalhes/detalhes.html">Detalhes</a></td>
               </tr>
               <tr>
-                <td>20/09/2026</td>
-                <td>Mariana Costa</td>
-                <td>Internação</td>
-                <td>Dra. Fernanda Lima</td>
-                <td>Quarto 102, alta prevista 08/10</td>
-                <td><span class="status ativa">Ativa</span></td>
-                <td><a href="detalhes/detalhes.html">Detalhes</a></td>
-              </tr>
-              <tr>
                 <td>02/08/2026</td>
                 <td>Ana Souza</td>
                 <td>Consulta</td>
@@ -149,6 +141,9 @@
           </table>
         </div>
       </section>
+      <p id="mensagem" role="alert"></p>
     </main>
+    <script src="../quartos/api.js"></script>
+    <script src="internacoes.js"></script>
   </body>
 </html>

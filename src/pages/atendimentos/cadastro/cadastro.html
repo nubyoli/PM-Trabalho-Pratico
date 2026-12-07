@@ -86,17 +86,12 @@
             <label for="pac">Paciente</label>
             <select id="pac">
               <option value="">Selecione o paciente</option>
-              <option>Mariana Costa</option>
-              <option>João Pereira</option>
-              <option>Ana Souza</option>
             </select>
           </div>
           <div class="campo">
             <label for="prof">Profissional responsável</label>
             <select id="prof">
               <option value="">Selecione o profissional</option>
-              <option>Dr. Ricardo Alves</option>
-              <option>Dra. Fernanda Lima</option>
             </select>
           </div>
         </fieldset>
@@ -136,9 +131,6 @@
             <label for="quarto">Quarto</label>
             <select id="quarto">
               <option value="">Selecione um quarto com vaga</option>
-              <option>102 (1º andar), 2 vagas</option>
-              <option>103 (1º andar), 1 vaga</option>
-              <option>201 (2º andar), 1 vaga</option>
             </select>
           </div>
           <div class="campo">
@@ -150,10 +142,8 @@
             ><input id="prevista" type="date" />
           </div>
           <div class="campo">
-            <label for="efetiva">Data efetiva de alta</label
-            ><input id="efetiva" type="date" /><span class="dica"
-              >Preencha só quando o paciente receber alta.</span
-            >
+            <label for="hora-entrada">Horário de entrada</label>
+            <input id="hora-entrada" type="time" />
           </div>
         </fieldset>
 
@@ -172,6 +162,9 @@
           <button type="button" class="botao">Salvar atendimento</button>
         </div>
       </form>
+      <p id="mensagem" role="alert"></p>
     </main>
+    <script src="../../quartos/api.js"></script>
+    <script src="internacao.js"></script>
   </body>
 </html>

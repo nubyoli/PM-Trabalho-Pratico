@@ -24,12 +24,18 @@ import java.util.List;
 @Service
 public class ConsultaService {
 
+    private final AgendamentoService agendamentoService;
+    private final br.pucminas.hospital.repository.ProfissionalRepository profissionais;
+    private final br.pucminas.hospital.repository.PacienteRepository pacientes;
     private final AtendimentoRepository atendimentoRepository;
     private final PacienteService pacienteService;
     private final ProfissionalService profissionalService;
 
     public ConsultaService(AtendimentoRepository atendimentoRepository, PacienteService pacienteService,
-                           ProfissionalService profissionalService) {
+                           ProfissionalService profissionalService, AgendamentoService agendamentoService,
+                           br.pucminas.hospital.repository.ProfissionalRepository profissionais,
+                           br.pucminas.hospital.repository.PacienteRepository pacientes) {
+        this.agendamentoService = agendamentoService; this.profissionais = profissionais; this.pacientes = pacientes;
         this.atendimentoRepository = atendimentoRepository;
         this.pacienteService = pacienteService;
         this.profissionalService = profissionalService;
@@ -47,14 +53,21 @@ public class ConsultaService {
 
     @Transactional
     public Consulta agendar(Consulta consulta, Long pacienteId, Long profissionalId) {
+        if (profissionalId == null || pacienteId == null) throw new IllegalArgumentException("Informe paciente e profissional.");
+        profissionais.bloquear(profissionalId);
+        pacientes.bloquear(pacienteId);
         preencher(consulta, pacienteId, profissionalId);
         consulta.validarCondicoes();
         if (LocalDateTime.of(consulta.getData(), consulta.getHorario()).isBefore(LocalDateTime.now())) {
             throw new IllegalArgumentException("Não é possível agendar uma consulta no passado.");
+<<<<<<< HEAD
         }
         if (!consulta.getProfissional().estaDisponivel(consulta.getData(), consulta.getHorario())) {
             throw new IllegalStateException(consulta.getProfissional().getNome() + " já possui um atendimento nesse horário.");
+=======
+>>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
         }
+        agendamentoService.validar(consulta);
         return atendimentoRepository.save(consulta);
     }
 

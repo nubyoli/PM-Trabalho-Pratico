@@ -36,7 +36,7 @@ public class ConsultaController {
     }
 
     public record ConsultaRequest(String tipo, Long pacienteId, Long profissionalId, LocalDate data,
-                                  LocalTime horario, String motivo, String especialidade) {
+                                  LocalTime horario, String motivo, String especialidade, Integer duracaoMinutos) {
     }
 
     public record EmergenciaRequest(Long pacienteId, Long profissionalId, PrioridadeEmergencia prioridade,
@@ -44,8 +44,9 @@ public class ConsultaController {
     }
 
     @GetMapping
-    public List<Consulta> listar(@RequestParam(required = false) StatusConsulta status) {
-        return service.listar(status);
+    public List<Consulta> listar(@RequestParam(required = false) StatusConsulta status,
+                                 @RequestParam(required = false) Long profissionalId) {
+        return service.listar(status).stream().filter(c -> profissionalId == null || c.getProfissional().getId().equals(profissionalId)).toList();
     }
 
     @GetMapping("/{id}")
@@ -66,6 +67,7 @@ public class ConsultaController {
         } else {
             throw new IllegalArgumentException("O tipo da consulta deve ser ROTINA ou ESPECIALIZADA.");
         }
+        if (req.duracaoMinutos() != null) consulta.setDuracaoMinutos(req.duracaoMinutos());
         consulta.setData(req.data());
         consulta.setHorario(req.horario());
         consulta.setMotivo(req.motivo());

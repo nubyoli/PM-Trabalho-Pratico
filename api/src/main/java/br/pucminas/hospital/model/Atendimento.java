@@ -29,6 +29,14 @@ public abstract class Atendimento {
     private LocalDate data;
 
     private LocalTime horario;
+<<<<<<< HEAD
+=======
+    private int duracaoMinutos = 30;
+    public int getDuracaoMinutos() { return duracaoMinutos; }
+    public void setDuracaoMinutos(int duracaoMinutos) { this.duracaoMinutos = duracaoMinutos; }
+    public java.time.LocalDateTime inicio() { return java.time.LocalDateTime.of(data, horario); }
+    public java.time.LocalDateTime fim() { return inicio().plusMinutes(duracaoMinutos); }
+>>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
 
     @Column(length = 2000)
     private String observacoes;
@@ -43,9 +51,23 @@ public abstract class Atendimento {
         if (data == null || horario == null) {
             throw new IllegalStateException("Informe a data e o horário.");
         }
+<<<<<<< HEAD
         return true;
     }
 
+=======
+        if (duracaoMinutos < 1 || duracaoMinutos > 1440) {
+            throw new IllegalArgumentException("A duração deve ser de 1 a 1440 minutos.");
+        }
+        return true;
+    }
+
+    public boolean reservaHorario() {
+        if (this instanceof Consulta c) return c.getStatus() != StatusConsulta.CANCELADA && c.getStatus() != StatusConsulta.NAO_COMPARECEU;
+        if (this instanceof ProcedimentoCirurgico p) return p.getStatus() != StatusProcedimento.CANCELADO;
+        return false;
+    }
+>>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
     public abstract String getTipo();
 
     public abstract String gerarResumo();

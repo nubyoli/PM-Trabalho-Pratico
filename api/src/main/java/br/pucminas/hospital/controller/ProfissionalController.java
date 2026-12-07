@@ -29,15 +29,27 @@ import java.util.List;
 @RequestMapping("/profissionais")
 public class ProfissionalController {
 
+<<<<<<< HEAD
     private final ProfissionalService service;
 
     public ProfissionalController(ProfissionalService service) {
+=======
+    private final br.pucminas.hospital.repository.SalaCirurgicaRepository salas;
+    private final ProfissionalService service;
+
+    public ProfissionalController(ProfissionalService service, br.pucminas.hospital.repository.SalaCirurgicaRepository salas) {
+        this.salas = salas;
+>>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
         this.service = service;
     }
 
     public record ProcedimentoRequest(Long pacienteId, LocalDateTime dataHoraPrevista, LocalDateTime dataHoraEfetiva,
                                       String descricao, String tipoCirurgia, String obsPreOperatorias,
+<<<<<<< HEAD
                                       String obsPosOperatorias) {
+=======
+                                      String obsPosOperatorias, Long salaCirurgicaId, Integer duracaoMinutos) {
+>>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
     }
 
     @GetMapping
@@ -85,6 +97,12 @@ public class ProfissionalController {
     @ResponseStatus(HttpStatus.CREATED)
     public ProcedimentoCirurgico registrarProcedimento(@PathVariable Long id, @RequestBody ProcedimentoRequest req) {
         ProcedimentoCirurgico procedimento = new ProcedimentoCirurgico();
+<<<<<<< HEAD
+=======
+        if (req.salaCirurgicaId() == null) throw new IllegalArgumentException("Informe a sala cirúrgica.");
+        procedimento.setSalaCirurgica(salas.findById(req.salaCirurgicaId()).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(HttpStatus.NOT_FOUND,"Sala não encontrada.")));
+        if (req.duracaoMinutos() != null) procedimento.setDuracaoMinutos(req.duracaoMinutos());
+>>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
         procedimento.setDataHoraPrevista(req.dataHoraPrevista());
         procedimento.setDescricao(req.descricao());
         procedimento.setTipoCirurgia(req.tipoCirurgia());

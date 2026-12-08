@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internações · Sistema Hospitalar</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="menu">
+    <a class="marca" href="/pages/painel/index.html">Sistema Hospitalar</a>
+    <ul>
+      <li><a href="/pages/atendimentos/index.html">Atendimentos</a></li>
+      <li><a href="/pages/quartos/index.html">Quartos</a></li>
+    </ul>
+  </nav>
+  <main class="conteudo">
+    <h1>Internações</h1>
+    <p role="alert" th:if="${erro}" th:text="${erro}"></p>
+    <p role="status" th:if="${mensagem}" th:text="${mensagem}"></p>
+    <form class="painel" method="post" action="/telas/internacoes">
+      <fieldset class="campos">
+        <legend>Nova internação</legend>
+        <label class="campo">Paciente
+          <select name="pacienteId" required>
+            <option value="">Selecione o paciente</option>
+            <option th:each="p : ${pacientes}" th:value="${p.id}" th:text="${p.descricao}"></option>
+          </select>
+        </label>
+        <label class="campo">Profissional responsável
+          <select name="profissionalId" required>
+            <option value="">Selecione o profissional</option>
+            <option th:each="p : ${profissionais}" th:value="${p.id}" th:text="${p.nome}"></option>
+          </select>
+        </label>
+        <label class="campo">Quarto
+          <select name="quartoId" required>
+            <option value="" th:text="${quartos.isEmpty() ? 'Nenhum quarto disponível' : 'Selecione o quarto'}"></option>
+            <option th:each="q : ${quartos}" th:value="${q.id}"
+                    th:text="|${q.numIdentificacao} · ${q.tipo} · Vagas: ${q.capMax - q.pacientesHospitalizados.size()}|"></option>
+          </select>
+        </label>
+        <label class="campo">Entrada<input name="dataEntrada" type="date" required></label>
+        <label class="campo">Horário<input name="horario" type="time"></label>
+        <label class="campo">Previsão de alta<input name="dataPrevistaAlta" type="date" required></label>
+        <label class="campo inteiro">Observações<textarea name="observacoes" maxlength="2000"></textarea></label>
+      </fieldset>
+      <button class="botao" th:disabled="${quartos.isEmpty()}">Registrar internação</button>
+    </form>
+    <section class="painel">
+      <h2>Histórico de internações</h2>
+      <div class="tabela-rolagem">
+        <table>
+          <thead><tr><th>Paciente</th><th>Quarto</th><th>Entrada</th><th>Previsão de alta</th><th>Alta</th></tr></thead>
+          <tbody>
+            <tr th:each="i : ${registros}">
+              <td th:text="${i.paciente.nome}"></td>
+              <td th:text="${i.quarto.numIdentificacao}"></td>
+              <td th:text="${#temporals.format(i.dataEntrada, 'dd/MM/yyyy')}"></td>
+              <td th:text="${#temporals.format(i.dataPrevistaAlta, 'dd/MM/yyyy')}"></td>
+              <td>
+                <span th:if="${!i.estaAtiva()}" th:text="${#temporals.format(i.dataEfetAlta, 'dd/MM/yyyy')}"></span>
+                <form th:if="${i.estaAtiva()}" method="post" th:action="@{/telas/internacoes/{id}/alta(id=${i.id})}">
+                  <input name="dataAlta" type="date" aria-label="Data de alta" th:min="${i.dataEntrada}" required>
+                  <button class="botao">Registrar alta</button>
+                </form>
+              </td>
+            </tr>
+            <tr th:if="${registros.isEmpty()}"><td colspan="5">Nenhuma internação registrada.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

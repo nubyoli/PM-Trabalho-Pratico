@@ -10,14 +10,11 @@ import java.time.LocalDateTime;
 @Entity
 public class ProcedimentoCirurgico extends Atendimento {
 
-<<<<<<< HEAD
-=======
     @jakarta.persistence.ManyToOne
     private SalaCirurgica salaCirurgica;
     public ProcedimentoCirurgico() { setDuracaoMinutos(60); }
     public SalaCirurgica getSalaCirurgica() { return salaCirurgica; }
     public void setSalaCirurgica(SalaCirurgica sala) { this.salaCirurgica = sala; }
->>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
     private String descricao;
 
     private String tipoCirurgia;
@@ -45,12 +42,9 @@ public class ProcedimentoCirurgico extends Atendimento {
         if (descricao == null || descricao.isBlank() || tipoCirurgia == null || tipoCirurgia.isBlank()) {
             throw new IllegalStateException("Informe a descrição e o tipo de cirurgia.");
         }
-<<<<<<< HEAD
-=======
         if (salaCirurgica == null || !salaCirurgica.isAtiva()) {
             throw new IllegalStateException("Informe uma sala cirúrgica ativa.");
         }
->>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
         return true;
     }
 

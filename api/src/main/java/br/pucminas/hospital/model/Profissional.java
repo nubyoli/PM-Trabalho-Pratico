@@ -34,12 +34,10 @@ public abstract class Profissional extends Pessoa {
     private List<Atendimento> atendimentos = new ArrayList<>();
 
     public boolean estaDisponivel(LocalDate data, LocalTime horario) {
+        java.time.LocalDateTime inicio = java.time.LocalDateTime.of(data, horario);
         return atendimentos.stream()
-                .filter(a -> data.equals(a.getData()) && horario.equals(a.getHorario()))
-                .noneMatch(a -> (a instanceof Consulta c
-                        && c.getStatus() != StatusConsulta.CANCELADA
-                        && c.getStatus() != StatusConsulta.NAO_COMPARECEU)
-                        || (a instanceof ProcedimentoCirurgico p && p.getStatus() != StatusProcedimento.CANCELADO));
+                .filter(Atendimento::reservaHorario)
+                .noneMatch(a -> !inicio.isBefore(a.inicio()) && inicio.isBefore(a.fim()));
     }
 
     public String getDescricao() {

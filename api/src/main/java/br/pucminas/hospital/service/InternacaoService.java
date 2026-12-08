@@ -2,6 +2,8 @@ package br.pucminas.hospital.service;
 
 import br.pucminas.hospital.model.Internacao;
 import br.pucminas.hospital.repository.AtendimentoRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,13 +16,15 @@ import java.util.List;
 @Service
 public class InternacaoService {
 
+    private final EntityManager entityManager;
     private final AtendimentoRepository atendimentoRepository;
     private final PacienteService pacienteService;
     private final ProfissionalService profissionalService;
     private final QuartoService quartoService;
 
     public InternacaoService(AtendimentoRepository atendimentoRepository, PacienteService pacienteService,
-                             ProfissionalService profissionalService, QuartoService quartoService) {
+                             ProfissionalService profissionalService, QuartoService quartoService, EntityManager entityManager) {
+        this.entityManager = entityManager;
         this.atendimentoRepository = atendimentoRepository;
         this.pacienteService = pacienteService;
         this.profissionalService = profissionalService;
@@ -42,13 +46,19 @@ public class InternacaoService {
 
     @Transactional
     public Internacao internar(Long pacienteId, Long profissionalId, Long quartoId, Internacao internacao) {
-        boolean jaInternado = listar(true).stream().anyMatch(i -> i.getPaciente().getId().equals(pacienteId));
+        var paciente = pacienteService.buscar(pacienteId);
+        entityManager.lock(paciente, LockModeType.PESSIMISTIC_WRITE);
+        boolean jaInternado = atendimentoRepository.findByPacienteId(pacienteId).stream()
+                .filter(Internacao.class::isInstance)
+                .map(Internacao.class::cast)
+                .anyMatch(Internacao::estaAtiva);
         if (jaInternado) {
             throw new IllegalStateException("O paciente já possui uma internação ativa.");
         }
-        internacao.setPaciente(pacienteService.buscar(pacienteId));
+        internacao.setPaciente(paciente);
         internacao.setProfissional(profissionalService.buscar(profissionalId));
         internacao.setQuarto(quartoService.buscar(quartoId));
+        entityManager.refresh(internacao.getQuarto(), LockModeType.PESSIMISTIC_WRITE);
         if (internacao.getHorario() == null) {
             internacao.setHorario(LocalTime.now().withSecond(0).withNano(0));
         }
@@ -59,6 +69,9 @@ public class InternacaoService {
     @Transactional
     public Internacao registrarAlta(Long id, LocalDate dataAlta) {
         Internacao internacao = buscar(id);
+        entityManager.flush();
+        entityManager.refresh(internacao, LockModeType.PESSIMISTIC_WRITE);
+        entityManager.refresh(internacao.getQuarto(), LockModeType.PESSIMISTIC_WRITE);
         internacao.registrarAlta(dataAlta);
         return internacao;
     }

@@ -60,17 +60,15 @@
           <div class="campo">
             <label for="f-andar">Andar</label
             ><select id="f-andar">
-              <option>Todos</option>
-              <option>1º andar</option>
-              <option>2º andar</option>
+              <option value="">Todos</option>
             </select>
           </div>
           <div class="campo">
             <label for="f-sit">Situação</label
             ><select id="f-sit">
-              <option>Todas</option>
-              <option>Disponível</option>
-              <option>Ocupado</option>
+              <option value="">Todas</option>
+              <option value="DISPONIVEL">Disponível</option>
+              <option value="OCUPADO">Ocupado</option>
             </select>
           </div>
         </form>
@@ -80,58 +78,19 @@
               <tr>
                 <th>Número</th>
                 <th>Andar</th>
+                <th>Tipo</th>
                 <th>Capacidade</th>
                 <th>Ocupação</th>
                 <th>Situação</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>101</td>
-                <td>1º andar</td>
-                <td>2 pacientes</td>
-                <td>2 de 2 leitos ocupados</td>
-                <td><span class="status ocupado">Ocupado</span></td>
-              </tr>
-              <tr>
-                <td>102</td>
-                <td>1º andar</td>
-                <td>3 pacientes</td>
-                <td>1 de 3 leitos ocupados</td>
-                <td><span class="status disponivel">Disponível</span></td>
-              </tr>
-              <tr>
-                <td>103</td>
-                <td>1º andar</td>
-                <td>1 pacientes</td>
-                <td>0 de 1 leitos ocupados</td>
-                <td><span class="status disponivel">Disponível</span></td>
-              </tr>
-              <tr>
-                <td>201</td>
-                <td>2º andar</td>
-                <td>4 pacientes</td>
-                <td>3 de 4 leitos ocupados</td>
-                <td><span class="status disponivel">Disponível</span></td>
-              </tr>
-              <tr>
-                <td>202</td>
-                <td>2º andar</td>
-                <td>2 pacientes</td>
-                <td>0 de 2 leitos ocupados</td>
-                <td><span class="status disponivel">Disponível</span></td>
-              </tr>
-              <tr>
-                <td>203</td>
-                <td>2º andar</td>
-                <td>1 pacientes</td>
-                <td>1 de 1 leitos ocupados</td>
-                <td><span class="status ocupado">Ocupado</span></td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </div>
       </section>
+      <p id="mensagem" role="alert"></p>
     </main>
+    <script src="api.js"></script>
+    <script src="quartos.js"></script>
   </body>
 </html>

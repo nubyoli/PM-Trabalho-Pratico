@@ -62,34 +62,38 @@
         <div class="campos">
           <div class="campo">
             <label for="num">Número de identificação</label
-            ><input id="num" type="number" min="1" placeholder="Ex.: 104" />
+            ><input id="num" required type="number" min="1" placeholder="Ex.: 104" />
           </div>
           <div class="campo">
             <label for="andar">Andar</label
-            ><input id="andar" type="number" min="0" placeholder="Ex.: 1" />
+            ><input id="andar" required type="number" min="0" placeholder="Ex.: 1" />
           </div>
           <div class="campo">
             <label for="cap">Capacidade máxima</label
             ><input
               id="cap"
-              type="number"
+              required type="number"
               min="1"
               placeholder="Nº de pacientes"
             />
           </div>
           <div class="campo">
-            <label for="sit">Situação</label>
-            <select id="sit">
-              <option>Disponível</option>
-              <option>Ocupado</option>
+            <label for="tipo">Tipo de quarto</label>
+            <select id="tipo" required>
+              <option value="ENFERMARIA">Enfermaria (2 a 6 leitos)</option>
+              <option value="APARTAMENTO">Apartamento (1 a 2 leitos)</option>
+              <option value="UTI">UTI (1 leito)</option>
             </select>
           </div>
         </div>
         <div class="acoes">
           <a href="index.html" class="botao secundario">Cancelar</a>
-          <button type="button" class="botao">Salvar quarto</button>
+          <button type="submit" class="botao">Salvar quarto</button>
         </div>
       </form>
+      <p id="mensagem" role="alert"></p>
     </main>
+    <script src="api.js"></script>
+    <script src="quartos.js"></script>
   </body>
 </html>

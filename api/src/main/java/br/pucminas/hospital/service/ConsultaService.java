@@ -60,12 +60,6 @@ public class ConsultaService {
         consulta.validarCondicoes();
         if (LocalDateTime.of(consulta.getData(), consulta.getHorario()).isBefore(LocalDateTime.now())) {
             throw new IllegalArgumentException("Não é possível agendar uma consulta no passado.");
-<<<<<<< HEAD
-        }
-        if (!consulta.getProfissional().estaDisponivel(consulta.getData(), consulta.getHorario())) {
-            throw new IllegalStateException(consulta.getProfissional().getNome() + " já possui um atendimento nesse horário.");
-=======
->>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
         }
         agendamentoService.validar(consulta);
         return atendimentoRepository.save(consulta);

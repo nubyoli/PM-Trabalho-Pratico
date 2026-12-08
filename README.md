@@ -2,6 +2,8 @@
 
 Integração dos quatro blocos da Sprint 3, mantendo o domínio e a API existentes. O código original está preservado no histórico Git e a documentação anterior em `doc/README-SPRINTS-ANTERIORES.md`.
 
+[Diagrama de classes UML v3 — Sprint 3](doc/UML-v3.png) · [Versão editável em SVG](doc/UML-v3.svg)
+
 ## Executar
 
 Requisitos: **JDK 17 ou superior** e **Maven 3.9 ou superior**. A primeira execução precisa de internet para baixar as dependências.

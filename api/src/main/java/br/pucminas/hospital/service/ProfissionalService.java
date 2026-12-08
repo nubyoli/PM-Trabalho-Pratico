@@ -19,25 +19,18 @@ import java.util.List;
 @Service
 public class ProfissionalService {
 
-<<<<<<< HEAD
-=======
     private final AgendamentoService agendamentoService;
     private final br.pucminas.hospital.repository.PacienteRepository pacientes;
     private final br.pucminas.hospital.repository.SalaCirurgicaRepository salas;
->>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
     private final ProfissionalRepository profissionalRepository;
     private final AtendimentoRepository atendimentoRepository;
     private final PacienteService pacienteService;
 
     public ProfissionalService(ProfissionalRepository profissionalRepository, AtendimentoRepository atendimentoRepository,
-<<<<<<< HEAD
-                               PacienteService pacienteService) {
-=======
                                PacienteService pacienteService, AgendamentoService agendamentoService,
                                br.pucminas.hospital.repository.PacienteRepository pacientes,
                                br.pucminas.hospital.repository.SalaCirurgicaRepository salas) {
         this.agendamentoService = agendamentoService; this.pacientes = pacientes; this.salas = salas;
->>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
         this.profissionalRepository = profissionalRepository;
         this.atendimentoRepository = atendimentoRepository;
         this.pacienteService = pacienteService;
@@ -65,10 +58,7 @@ public class ProfissionalService {
 
     @Transactional
     public Profissional criar(Profissional profissional) {
-<<<<<<< HEAD
-=======
         br.pucminas.hospital.service.ValidacaoEntrada.validar(profissional);
->>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
         if (profissionalRepository.existsByRegProf(profissional.getRegProf())) {
             throw new IllegalArgumentException("Já existe um profissional com este registro.");
         }
@@ -119,16 +109,12 @@ public class ProfissionalService {
     @Transactional
     public ProcedimentoCirurgico registrarProcedimento(Long cirurgiaoId, ProcedimentoCirurgico procedimento, Long pacienteId,
                                                        LocalDateTime dataHoraEfetiva) {
-<<<<<<< HEAD
-        Cirurgiao cirurgiao = buscarCirurgiao(cirurgiaoId);
-=======
         profissionalRepository.bloquear(cirurgiaoId);
         if (pacienteId == null) throw new IllegalArgumentException("Informe o paciente.");
         pacientes.bloquear(pacienteId);
         if (procedimento.getSalaCirurgica() != null) salas.bloquear(procedimento.getSalaCirurgica().getId());
         Cirurgiao cirurgiao = buscarCirurgiao(cirurgiaoId);
         procedimento.setProfissional(cirurgiao);
->>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
         procedimento.setPaciente(pacienteService.buscar(pacienteId));
         if (dataHoraEfetiva != null && dataHoraEfetiva.isAfter(LocalDateTime.now())) {
             throw new IllegalArgumentException("Um procedimento realizado não pode ter data efetiva no futuro.");
@@ -138,11 +124,8 @@ public class ProfissionalService {
             throw new IllegalArgumentException("Não é possível agendar um procedimento no passado. "
                     + "Para registrar um procedimento já realizado, informe a data e hora efetivas.");
         }
-<<<<<<< HEAD
-=======
         if (dataHoraEfetiva != null && procedimento.getDataHoraPrevista() == null) procedimento.setDataHoraPrevista(dataHoraEfetiva);
         agendamentoService.validar(procedimento);
->>>>>>> 9b82416 (feat: completar agendamento e validar conflitos de paciente profissional e sala)
         cirurgiao.registrarProcedimento(procedimento);
         if (dataHoraEfetiva != null) {
             cirurgiao.realizarProcedimento(procedimento);

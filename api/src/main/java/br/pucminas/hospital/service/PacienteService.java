@@ -36,6 +36,7 @@ public class PacienteService {
 
     @Transactional
     public Paciente criar(Paciente paciente) {
+        br.pucminas.hospital.service.ValidacaoEntrada.validar(paciente);
         if (paciente.getCpf() == null || paciente.getCpf().isBlank()) {
             throw new IllegalArgumentException("Informe o CPF.");
         }

@@ -1,6 +1,6 @@
 # Sistema Hospitalar — projeto atualizado
 
-Atualização dos blocos das Pessoas 1, 3 e 4, mantendo o domínio e a API existentes. O código original está preservado no histórico Git e a documentação anterior em `doc/README-SPRINTS-ANTERIORES.md`.
+Integração dos quatro blocos da Sprint 3, mantendo o domínio e a API existentes. O código original está preservado no histórico Git e a documentação anterior em `doc/README-SPRINTS-ANTERIORES.md`.
 
 ## Executar
 
@@ -20,8 +20,8 @@ Não foi acrescentada autenticação. Aplicação educacional, limitada por padr
 
 | Perfil | Banco | Finalidade |
 |---|---|---|
-| `dev` (padrão) | H2 em memória | Desenvolvimento independente; dados descartados ao encerrar |
-| `persistente` | H2 em arquivo | Mantém registros entre reinícios; arquivo em `api/data` ao iniciar a partir de `api` |
+| `dev` | H2 em memória | Desenvolvimento independente; dados descartados ao encerrar |
+| `persistente` (padrão) | H2 em arquivo | Mantém registros entre reinícios; arquivo em `api/data` ao iniciar a partir de `api` |
 | `postgres` | PostgreSQL externo | Configurado por variáveis de ambiente; servidor PostgreSQL não incluído |
 | `demo` | H2 em memória isolado | Carrega registros sintéticos por SQL, sem depender dos formulários |
 
@@ -51,6 +51,11 @@ PostgreSQL: crie o banco `hospital`, defina `DB_URL`, `DB_USER` e `DB_PASSWORD` 
 - Consultas e cirurgias futuras não podem ser agendadas no passado. Procedimento já realizado pode ser registrado com data efetiva passada.
 - Bloqueios transacionais de profissional, paciente e sala reduzem conflitos entre gravações concorrentes nos fluxos de agendamento.
 - Testes JUnit de regras, transições, exceções, REST e formulários.
+
+## Pessoa 2 — internações e quartos
+
+- Cadastro e disponibilidade em `/telas/quartos`. Entrada, histórico e alta em `/telas/internacoes`.
+- O sistema impede internações duplicadas e quartos acima da capacidade. A alta libera o leito e preserva o quarto e as datas no histórico.
 
 ## Pessoa 3 — cadastros, emergências e banco
 
@@ -94,7 +99,7 @@ Exemplo de cirurgia (o profissional na URL deve ser cirurgião):
 {"pacienteId":1,"salaCirurgicaId":1,"dataHoraPrevista":"2030-01-01T14:00:00","duracaoMinutos":90,"descricao":"Procedimento programado","tipoCirurgia":"Geral"}
 ```
 
-Os IDs são exemplos: cadastre ou consulte os registros antes. Regras inválidas retornam 400 e recursos inexistentes 404 nas operações testadas. Os demais endpoints originais foram mantidos, incluindo internação e alta; não foi ampliado o bloco da Pessoa 2 nem atribuídos nomes reais aos números das pessoas.
+Os IDs são exemplos: cadastre ou consulte os registros antes. Regras inválidas retornam 400 e recursos inexistentes 404 nas operações testadas. Os demais endpoints originais foram mantidos, incluindo internação e alta.
 
 ## Commits e validação
 

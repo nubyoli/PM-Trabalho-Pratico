@@ -1,5 +1,6 @@
 package br.pucminas.hospital.model;
 
+import br.pucminas.hospital.exception.ProfissionalIncompativelException;
 import jakarta.persistence.Entity;
 
 @Entity
@@ -9,7 +10,7 @@ public class ConsultaRotina extends Consulta {
     public boolean validarCondicoes() {
         super.validarCondicoes();
         if (!(getProfissional() instanceof ClinicoGeral)) {
-            throw new IllegalStateException("A consulta de rotina deve ser realizada por um clínico geral.");
+            throw new ProfissionalIncompativelException("A consulta de rotina deve ser realizada por um clínico geral.");
         }
         return true;
     }

@@ -10,5 +10,13 @@ class IndicadoresIntegrationTest {
  @Test void periodoVazio(){assertEquals(0,service.painel(LocalDate.of(2050,1,1),LocalDate.of(2050,1,2)).consultasRealizadas());}
  @Test void periodoInvertidoRecusado(){assertThrows(IllegalArgumentException.class,()->service.painel(LocalDate.of(2026,12,1),LocalDate.of(2026,11,1)));}
  @Test void todasTelasRenderizamSemDadosFixos()throws Exception{for(String path:new String[]{"/telas/painel","/telas/pacientes","/telas/profissionais","/telas/agendamento","/telas/emergencias","/telas/quartos","/telas/salas","/telas/atendimentos","/telas/historico/1001"})mvc.perform(get(path)).andExpect(status().isOk());}
+ @Test
+ void telaFiltraSomenteConsultasDoProfissional() throws Exception {
+     mvc.perform(get("/telas/atendimentos").param("profissionalId", "1001")
+                     .param("somenteConsultas", "true"))
+             .andExpect(status().isOk())
+             .andExpect(model().attribute("registros", org.hamcrest.Matchers.hasSize(3)));
+ }
+
  @Test void endpointsFiltros()throws Exception{mvc.perform(get("/consultas").param("profissionalId","1002")).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1));mvc.perform(get("/indicadores").param("inicio","2026-11-01").param("fim","2026-11-30")).andExpect(status().isOk()).andExpect(jsonPath("$.consultasRealizadas").value(2));mvc.perform(get("/quartos").param("situacao","DISPONIVEL")).andExpect(jsonPath("$.length()").value(1));}
 }

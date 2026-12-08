@@ -13,7 +13,13 @@ public class IndicadoresService {
  private Predicate<Atendimento> periodo(LocalDate inicio,LocalDate fim){if(inicio!=null && fim!=null && inicio.isAfter(fim))throw new IllegalArgumentException("O início não pode ser posterior ao fim.");return a->(inicio==null || !a.getData().isBefore(inicio)) && (fim==null || !a.getData().isAfter(fim));}
  @Transactional(readOnly=true)
  public List<Atendimento> filtrar(Long pacienteId,Long profissionalId,String situacao,LocalDate inicio,LocalDate fim){
-  Predicate<Atendimento> filtro=periodo(inicio,fim);
+  return filtrar(pacienteId, profissionalId, situacao, inicio, fim, atendimento -> true);
+ }
+
+ @Transactional(readOnly=true)
+ public List<Atendimento> filtrar(Long pacienteId, Long profissionalId, String situacao,
+                                 LocalDate inicio, LocalDate fim, Predicate<Atendimento> modalidade) {
+  Predicate<Atendimento> filtro = periodo(inicio, fim).and(modalidade);
   filtro=filtro.and(a->pacienteId==null || a.getPaciente().getId().equals(pacienteId)).and(a->profissionalId==null || a.getProfissional().getId().equals(profissionalId)).and(a->situacao==null || situacao.isBlank() || situacao(a).equalsIgnoreCase(situacao));
   return atendimentos.findAll().stream().filter(filtro).sorted(Comparator.comparing(Atendimento::inicio).reversed().thenComparing(Atendimento::getId)).toList();
  }

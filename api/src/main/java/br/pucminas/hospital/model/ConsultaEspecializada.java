@@ -1,5 +1,6 @@
 package br.pucminas.hospital.model;
 
+import br.pucminas.hospital.exception.ProfissionalIncompativelException;
 import jakarta.persistence.Entity;
 
 @Entity
@@ -15,7 +16,7 @@ public class ConsultaEspecializada extends Consulta {
         }
         if (!(getProfissional() instanceof Especialista especialista)
                 || !especialidade.trim().equalsIgnoreCase(especialista.getEspecialidade())) {
-            throw new IllegalStateException("A consulta de " + especialidade
+            throw new ProfissionalIncompativelException("A consulta de " + especialidade
                     + " deve ser realizada por um especialista dessa área.");
         }
         return true;

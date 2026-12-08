@@ -1,5 +1,6 @@
 package br.pucminas.hospital.model;
 
+import br.pucminas.hospital.exception.ProfissionalIncompativelException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -37,7 +38,7 @@ public class ProcedimentoCirurgico extends Atendimento {
     public boolean validarCondicoes() {
         super.validarCondicoes();
         if (!(getProfissional() instanceof Cirurgiao)) {
-            throw new IllegalStateException("O procedimento deve ser realizado por um cirurgião.");
+            throw new ProfissionalIncompativelException("O procedimento deve ser realizado por um cirurgião.");
         }
         if (descricao == null || descricao.isBlank() || tipoCirurgia == null || tipoCirurgia.isBlank()) {
             throw new IllegalStateException("Informe a descrição e o tipo de cirurgia.");

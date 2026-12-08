@@ -1,5 +1,6 @@
 package br.pucminas.hospital.service;
 
+import br.pucminas.hospital.exception.ProfissionalIncompativelException;
 import br.pucminas.hospital.model.Cirurgiao;
 import br.pucminas.hospital.model.Especialista;
 import br.pucminas.hospital.model.ProcedimentoCirurgico;
@@ -162,7 +163,7 @@ public class ProfissionalService {
 
     private Cirurgiao buscarCirurgiao(Long id) {
         if (!(buscar(id) instanceof Cirurgiao cirurgiao)) {
-            throw new IllegalArgumentException("O profissional informado não é cirurgião.");
+            throw new ProfissionalIncompativelException("O profissional informado não é cirurgião.");
         }
         return cirurgiao;
     }

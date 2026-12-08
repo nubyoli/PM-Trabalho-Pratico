@@ -1,213 +1,245 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1970" viewBox="0 0 2160 1970"><rect width="100%" height="100%" fill="#f5f8fb"/><defs><marker id="generalizacao" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L14 8 1 15Z" fill="white" stroke="#314f68" stroke-width="1.6"/></marker></defs>
-<text x="60" y="58" font-family="Segoe UI, sans-serif" font-size="36" font-weight="700" fill="#163650" >Sistema Hospitalar</text>
-<text x="60" y="91" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" fill="#18334b" >Diagrama de classes de domínio   /   Sprint 3   /   v3</text>
-<text x="1150" y="52" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#18334b" >Classes abstratas em itálico     ·     − privado     + público     ·     Triângulo vazio indica herança</text>
-<text x="1150" y="84" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >Associações com multiplicidade nas extremidades. Acessores triviais omitidos.</text>
-<g id="Paciente"><rect x="60" y="160" width="430" height="128" fill="white" stroke="#096963" stroke-width="1.6"/><rect x="60" y="160" width="430" height="44" fill="#096963"/><text x="75" y="189" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >Paciente</text>
-<text x="75" y="231" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  endereco: String</text>
-<path d="M60 246h430" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="75" y="273" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  getDescricao(): String</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1830" viewBox="0 110 2160 1830"><rect y="110" width="100%" height="100%" fill="white"/><defs><marker id="generalizacao" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L14 8 1 15Z" fill="white" stroke="black" stroke-width="1.3"/></marker></defs>
+<g id="Paciente"><rect x="60" y="160" width="430" height="128" fill="white" stroke="black" stroke-width="1.3"/><path d="M60 204h430" fill="none" stroke="black" stroke-width="1.3" />
+<text x="275" y="188" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">Paciente</text>
+<text x="75" y="231" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  endereco: String</text>
+<path d="M60 246h430" fill="none" stroke="black" stroke-width="1.3" />
+<text x="75" y="273" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  getDescricao(): String</text>
 </g>
-<g id="Pessoa"><rect x="610" y="130" width="430" height="206" fill="white" stroke="#173955" stroke-width="1.6"/><rect x="610" y="130" width="430" height="44" fill="#173955"/><text x="625" y="159" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" font-style="italic">Pessoa</text>
-<text x="625" y="201" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  id: Long</text>
-<text x="625" y="225" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  nome: String</text>
-<text x="625" y="249" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  cpf: String</text>
-<text x="625" y="273" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  dataNasc: LocalDate</text>
-<text x="625" y="297" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  telefone: String</text>
-<text x="625" y="321" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  email: String</text>
+<g id="Pessoa"><rect x="610" y="130" width="430" height="206" fill="white" stroke="black" stroke-width="1.3"/><path d="M610 174h430" fill="none" stroke="black" stroke-width="1.3" />
+<text x="825" y="146" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="black" text-anchor="middle">«abstract»</text>
+<text x="825" y="166" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">Pessoa</text>
+<text x="625" y="201" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  id: Long</text>
+<text x="625" y="225" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  nome: String</text>
+<text x="625" y="249" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  cpf: String</text>
+<text x="625" y="273" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  dataNasc: LocalDate</text>
+<text x="625" y="297" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  telefone: String</text>
+<text x="625" y="321" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  email: String</text>
 </g>
-<g id="Profissional"><rect x="1160" y="150" width="410" height="176" fill="white" stroke="#173955" stroke-width="1.6"/><rect x="1160" y="150" width="410" height="44" fill="#173955"/><text x="1175" y="179" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" font-style="italic">Profissional</text>
-<text x="1175" y="221" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  regProf: String</text>
-<text x="1175" y="245" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  atendimentos: List&lt;Atendimento&gt;</text>
-<path d="M1160 260h410" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="1175" y="287" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  estaDisponivel(LocalDate, LocalTime): boolean</text>
-<text x="1175" y="311" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  getDescricao(): String</text>
+<g id="Profissional"><rect x="1160" y="150" width="410" height="176" fill="white" stroke="black" stroke-width="1.3"/><path d="M1160 194h410" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1365" y="166" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="black" text-anchor="middle">«abstract»</text>
+<text x="1365" y="186" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">Profissional</text>
+<text x="1175" y="221" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  regProf: String</text>
+<text x="1175" y="245" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  atendimentos: List&lt;Atendimento&gt;</text>
+<path d="M1160 260h410" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1175" y="287" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  estaDisponivel(LocalDate, LocalTime): boolean</text>
+<text x="1175" y="311" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  getDescricao(): String</text>
 </g>
-<path d="M490 215H610" fill="none" stroke="#314f68" stroke-width="2" marker-end="url(#generalizacao)"/>
-<path d="M1160 215H1040" fill="none" stroke="#314f68" stroke-width="2" marker-end="url(#generalizacao)"/>
-<g id="ClinicoGeral"><rect x="1630" y="130" width="470" height="134" fill="white" stroke="#096963" stroke-width="1.6"/><rect x="1630" y="130" width="470" height="44" fill="#096963"/><text x="1645" y="159" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >ClinicoGeral</text>
-<text x="1645" y="201" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  realizarConsulta(ConsultaRotina): void</text>
-<text x="1645" y="225" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  registrarObservacoes(ConsultaRotina, String): void</text>
-<text x="1645" y="249" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  encaminhar(Paciente, String): void</text>
+<path d="M490 215H610" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#generalizacao)"/>
+<path d="M1160 215H1040" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#generalizacao)"/>
+<g id="ClinicoGeral"><rect x="1630" y="130" width="470" height="134" fill="white" stroke="black" stroke-width="1.3"/><path d="M1630 174h470" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1865" y="158" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">ClinicoGeral</text>
+<text x="1645" y="201" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  realizarConsulta(ConsultaRotina): void</text>
+<text x="1645" y="225" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  registrarObservacoes(ConsultaRotina, String): void</text>
+<text x="1645" y="249" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  encaminhar(Paciente, String): void</text>
 </g>
-<g id="Especialista"><rect x="1630" y="310" width="470" height="152" fill="white" stroke="#096963" stroke-width="1.6"/><rect x="1630" y="310" width="470" height="44" fill="#096963"/><text x="1645" y="339" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >Especialista</text>
-<text x="1645" y="381" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  especialidade: String</text>
-<path d="M1630 396h470" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="1645" y="423" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  realizarConsulta(ConsultaEspecializada): void</text>
-<text x="1645" y="447" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  registrarObservacoes(ConsultaEspecializada, String): void</text>
+<g id="Especialista"><rect x="1630" y="310" width="470" height="152" fill="white" stroke="black" stroke-width="1.3"/><path d="M1630 354h470" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1865" y="338" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">Especialista</text>
+<text x="1645" y="381" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  especialidade: String</text>
+<path d="M1630 396h470" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1645" y="423" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  realizarConsulta(ConsultaEspecializada): void</text>
+<text x="1645" y="447" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  registrarObservacoes(ConsultaEspecializada, String): void</text>
 </g>
-<g id="Cirurgiao"><rect x="1630" y="510" width="470" height="176" fill="white" stroke="#096963" stroke-width="1.6"/><rect x="1630" y="510" width="470" height="44" fill="#096963"/><text x="1645" y="539" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >Cirurgiao</text>
-<text x="1645" y="581" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  areaCirurgica: String</text>
-<path d="M1630 596h470" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="1645" y="623" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  realizarProcedimento(ProcedimentoCirurgico): void</text>
-<text x="1645" y="647" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  registrarProcedimento(ProcedimentoCirurgico): void</text>
-<text x="1645" y="671" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  getProcedimentos(): List&lt;ProcedimentoCirurgico&gt;</text>
+<g id="Cirurgiao"><rect x="1630" y="510" width="470" height="176" fill="white" stroke="black" stroke-width="1.3"/><path d="M1630 554h470" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1865" y="538" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">Cirurgiao</text>
+<text x="1645" y="581" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  areaCirurgica: String</text>
+<path d="M1630 596h470" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1645" y="623" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  realizarProcedimento(ProcedimentoCirurgico): void</text>
+<text x="1645" y="647" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  registrarProcedimento(ProcedimentoCirurgico): void</text>
+<text x="1645" y="671" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  getProcedimentos(): List&lt;ProcedimentoCirurgico&gt;</text>
 </g>
-<path d="M1630 190H1610V580H1630" fill="none" stroke="#314f68" stroke-width="2" />
-<path d="M1630 375H1610" fill="none" stroke="#314f68" stroke-width="2" />
-<path d="M1610 235H1570" fill="none" stroke="#314f68" stroke-width="2" marker-end="url(#generalizacao)"/>
-<g id="Historico"><rect x="60" y="460" width="430" height="200" fill="white" stroke="#096963" stroke-width="1.6"/><rect x="60" y="460" width="430" height="44" fill="#096963"/><text x="75" y="489" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >Historico</text>
-<text x="75" y="531" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  paciente: Paciente</text>
-<text x="75" y="555" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  atendimentos: List&lt;Atendimento&gt;</text>
-<path d="M60 570h430" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="75" y="597" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  adicionar(Atendimento): void</text>
-<text x="75" y="621" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  getConsultas(): List&lt;Consulta&gt;</text>
-<text x="75" y="645" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  getInternacoes(): List&lt;Internacao&gt;</text>
+<path d="M1630 190H1610V580H1630" fill="none" stroke="black" stroke-width="1.3" />
+<path d="M1630 375H1610" fill="none" stroke="black" stroke-width="1.3" />
+<path d="M1610 235H1570" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#generalizacao)"/>
+<g id="Historico"><rect x="60" y="460" width="430" height="200" fill="white" stroke="black" stroke-width="1.3"/><path d="M60 504h430" fill="none" stroke="black" stroke-width="1.3" />
+<text x="275" y="488" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">Historico</text>
+<text x="75" y="531" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  paciente: Paciente</text>
+<text x="75" y="555" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  atendimentos: List&lt;Atendimento&gt;</text>
+<path d="M60 570h430" fill="none" stroke="black" stroke-width="1.3" />
+<text x="75" y="597" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  adicionar(Atendimento): void</text>
+<text x="75" y="621" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  getConsultas(): List&lt;Consulta&gt;</text>
+<text x="75" y="645" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  getInternacoes(): List&lt;Internacao&gt;</text>
 </g>
-<path d="M190 288V460" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="202" y="312" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >1</text>
-<text x="202" y="445" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >0..1</text>
-<text x="202" y="377" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >histórico consultado</text>
-<g id="Atendimento"><rect x="610" y="385" width="530" height="392" fill="white" stroke="#173955" stroke-width="1.6"/><rect x="610" y="385" width="530" height="44" fill="#173955"/><text x="625" y="414" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" font-style="italic">Atendimento</text>
-<text x="625" y="456" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  id: Long</text>
-<text x="625" y="480" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  paciente: Paciente</text>
-<text x="625" y="504" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  profissional: Profissional</text>
-<text x="625" y="528" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  data: LocalDate</text>
-<text x="625" y="552" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  horario: LocalTime</text>
-<text x="625" y="576" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  duracaoMinutos: int</text>
-<text x="625" y="600" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  observacoes: String</text>
-<path d="M610 615h530" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="625" y="642" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  inicio(): LocalDateTime</text>
-<text x="625" y="666" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  fim(): LocalDateTime</text>
-<text x="625" y="690" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  reservaHorario(): boolean</text>
-<text x="625" y="714" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  validarCondicoes(): boolean</text>
-<text x="625" y="738" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  getTipo(): String</text>
-<text x="625" y="762" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  gerarResumo(): String</text>
+<path d="M190 288V460" fill="none" stroke="black" stroke-width="1.3" />
+<text x="202" y="312" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >1</text>
+<text x="202" y="445" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >0..1</text>
+<text x="202" y="377" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >histórico consultado</text>
+<g id="Atendimento"><rect x="610" y="385" width="530" height="392" fill="white" stroke="black" stroke-width="1.3"/><path d="M610 429h530" fill="none" stroke="black" stroke-width="1.3" />
+<text x="875" y="401" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="black" text-anchor="middle">«abstract»</text>
+<text x="875" y="421" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">Atendimento</text>
+<text x="625" y="456" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  id: Long</text>
+<text x="625" y="480" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  paciente: Paciente</text>
+<text x="625" y="504" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  profissional: Profissional</text>
+<text x="625" y="528" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  data: LocalDate</text>
+<text x="625" y="552" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  horario: LocalTime</text>
+<text x="625" y="576" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  duracaoMinutos: int</text>
+<text x="625" y="600" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  observacoes: String</text>
+<path d="M610 615h530" fill="none" stroke="black" stroke-width="1.3" />
+<text x="625" y="642" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  inicio(): LocalDateTime</text>
+<text x="625" y="666" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  fim(): LocalDateTime</text>
+<text x="625" y="690" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  reservaHorario(): boolean</text>
+<text x="625" y="714" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  validarCondicoes(): boolean</text>
+<text x="625" y="738" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  getTipo(): String</text>
+<text x="625" y="762" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  gerarResumo(): String</text>
 </g>
-<path d="M490 262H548V460H610" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="504" y="252" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >1</text>
-<text x="566" y="450" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >0..*</text>
-<path d="M490 575H610" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="500" y="565" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >0..1</text>
-<text x="568" y="565" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >0..*</text>
-<path d="M1360 326V520H1140" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="1372" y="350" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >1</text>
-<text x="1150" y="510" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >0..*</text>
-<text x="1372" y="405" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >responsável</text>
-<path d="M285 855H1860" fill="none" stroke="#314f68" stroke-width="2" />
-<path d="M870 855V777" fill="none" stroke="#314f68" stroke-width="2" marker-end="url(#generalizacao)"/>
-<path d="M285 900V855" fill="none" stroke="#314f68" stroke-width="2" />
-<path d="M800 900V855" fill="none" stroke="#314f68" stroke-width="2" />
-<path d="M1320 900V855" fill="none" stroke="#314f68" stroke-width="2" />
-<path d="M1860 900V855" fill="none" stroke="#314f68" stroke-width="2" />
-<g id="Consulta"><rect x="60" y="900" width="450" height="272" fill="white" stroke="#173955" stroke-width="1.6"/><rect x="60" y="900" width="450" height="44" fill="#173955"/><text x="75" y="929" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" font-style="italic">Consulta</text>
-<text x="75" y="971" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  motivo: String</text>
-<text x="75" y="995" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  status: StatusConsulta</text>
-<path d="M60 1010h450" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="75" y="1037" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  confirmar(): void</text>
-<text x="75" y="1061" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  iniciar(): void</text>
-<text x="75" y="1085" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  concluir(String): void</text>
-<text x="75" y="1109" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  cancelar(): void</text>
-<text x="75" y="1133" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  marcarNaoCompareceu(): void</text>
-<text x="75" y="1157" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  conflitaCom(Consulta): boolean</text>
+<path d="M490 262H548V460H610" fill="none" stroke="black" stroke-width="1.3" />
+<text x="504" y="252" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >1</text>
+<text x="566" y="450" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >0..*</text>
+<path d="M490 575H610" fill="none" stroke="black" stroke-width="1.3" />
+<text x="500" y="565" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >0..1</text>
+<text x="568" y="565" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >0..*</text>
+<path d="M1360 326V520H1140" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1372" y="350" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >1</text>
+<text x="1150" y="510" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >0..*</text>
+<text x="1372" y="405" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >responsável</text>
+<path d="M285 855H1860" fill="none" stroke="black" stroke-width="1.3" />
+<path d="M870 855V777" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#generalizacao)"/>
+<path d="M285 900V855" fill="none" stroke="black" stroke-width="1.3" />
+<path d="M800 900V855" fill="none" stroke="black" stroke-width="1.3" />
+<path d="M1320 900V855" fill="none" stroke="black" stroke-width="1.3" />
+<path d="M1860 900V855" fill="none" stroke="black" stroke-width="1.3" />
+<g id="Consulta"><rect x="60" y="900" width="450" height="272" fill="white" stroke="black" stroke-width="1.3"/><path d="M60 944h450" fill="none" stroke="black" stroke-width="1.3" />
+<text x="285" y="916" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="black" text-anchor="middle">«abstract»</text>
+<text x="285" y="936" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">Consulta</text>
+<text x="75" y="971" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  motivo: String</text>
+<text x="75" y="995" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  status: StatusConsulta</text>
+<path d="M60 1010h450" fill="none" stroke="black" stroke-width="1.3" />
+<text x="75" y="1037" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  confirmar(): void</text>
+<text x="75" y="1061" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  iniciar(): void</text>
+<text x="75" y="1085" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  concluir(String): void</text>
+<text x="75" y="1109" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  cancelar(): void</text>
+<text x="75" y="1133" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  marcarNaoCompareceu(): void</text>
+<text x="75" y="1157" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  conflitaCom(Consulta): boolean</text>
 </g>
-<g id="ConsultaRotina"><rect x="60" y="1260" width="450" height="86" fill="white" stroke="#096963" stroke-width="1.6"/><rect x="60" y="1260" width="450" height="44" fill="#096963"/><text x="75" y="1289" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >ConsultaRotina</text>
-<text x="75" y="1331" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  validarCondicoes(): boolean</text>
+<g id="ConsultaRotina"><rect x="60" y="1260" width="450" height="86" fill="white" stroke="black" stroke-width="1.3"/><path d="M60 1304h450" fill="none" stroke="black" stroke-width="1.3" />
+<text x="285" y="1288" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">ConsultaRotina</text>
+<text x="75" y="1331" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  validarCondicoes(): boolean</text>
 </g>
-<g id="ConsultaEspecializada"><rect x="60" y="1380" width="450" height="128" fill="white" stroke="#096963" stroke-width="1.6"/><rect x="60" y="1380" width="450" height="44" fill="#096963"/><text x="75" y="1409" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >ConsultaEspecializada</text>
-<text x="75" y="1451" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  especialidade: String</text>
-<path d="M60 1466h450" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="75" y="1493" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  validarCondicoes(): boolean</text>
+<g id="ConsultaEspecializada"><rect x="60" y="1380" width="450" height="128" fill="white" stroke="black" stroke-width="1.3"/><path d="M60 1424h450" fill="none" stroke="black" stroke-width="1.3" />
+<text x="285" y="1408" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">ConsultaEspecializada</text>
+<text x="75" y="1451" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  especialidade: String</text>
+<path d="M60 1466h450" fill="none" stroke="black" stroke-width="1.3" />
+<text x="75" y="1493" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  validarCondicoes(): boolean</text>
 </g>
-<path d="M510 1300H540V1140H510" fill="none" stroke="#314f68" stroke-width="2" marker-end="url(#generalizacao)"/>
-<path d="M510 1430H540V1300" fill="none" stroke="#314f68" stroke-width="2" />
-<g id="Internacao"><rect x="575" y="900" width="450" height="248" fill="white" stroke="#096963" stroke-width="1.6"/><rect x="575" y="900" width="450" height="44" fill="#096963"/><text x="590" y="929" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >Internacao</text>
-<text x="590" y="971" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  quarto: Quarto</text>
-<text x="590" y="995" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  dataEntrada: LocalDate</text>
-<text x="590" y="1019" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  dataPrevistaAlta: LocalDate</text>
-<text x="590" y="1043" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  dataEfetAlta: LocalDate</text>
-<path d="M575 1058h450" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="590" y="1085" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  registrarEntrada(): void</text>
-<text x="590" y="1109" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  registrarAlta(LocalDate): void</text>
-<text x="590" y="1133" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  estaAtiva(): boolean</text>
+<path d="M510 1300H540V1140H510" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#generalizacao)"/>
+<path d="M510 1430H540V1300" fill="none" stroke="black" stroke-width="1.3" />
+<g id="Internacao"><rect x="575" y="900" width="450" height="248" fill="white" stroke="black" stroke-width="1.3"/><path d="M575 944h450" fill="none" stroke="black" stroke-width="1.3" />
+<text x="800" y="928" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">Internacao</text>
+<text x="590" y="971" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  quarto: Quarto</text>
+<text x="590" y="995" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  dataEntrada: LocalDate</text>
+<text x="590" y="1019" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  dataPrevistaAlta: LocalDate</text>
+<text x="590" y="1043" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  dataEfetAlta: LocalDate</text>
+<path d="M575 1058h450" fill="none" stroke="black" stroke-width="1.3" />
+<text x="590" y="1085" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  registrarEntrada(): void</text>
+<text x="590" y="1109" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  registrarAlta(LocalDate): void</text>
+<text x="590" y="1133" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  estaAtiva(): boolean</text>
 </g>
-<g id="Quarto"><rect x="575" y="1220" width="450" height="320" fill="white" stroke="#096963" stroke-width="1.6"/><rect x="575" y="1220" width="450" height="44" fill="#096963"/><text x="590" y="1249" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >Quarto</text>
-<text x="590" y="1291" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  id: Long</text>
-<text x="590" y="1315" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  numIdentificacao: Integer</text>
-<text x="590" y="1339" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  andar: Integer</text>
-<text x="590" y="1363" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  capMax: Integer</text>
-<text x="590" y="1387" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  situacao: SituacaoQuarto</text>
-<text x="590" y="1411" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  tipo: TipoQuarto</text>
-<text x="590" y="1435" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  pacientesHospitalizados: List&lt;Paciente&gt;</text>
-<path d="M575 1450h450" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="590" y="1477" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  possuiVaga(): boolean</text>
-<text x="590" y="1501" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  ocupar(Paciente): void</text>
-<text x="590" y="1525" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  liberar(Paciente): void</text>
+<g id="Quarto"><rect x="575" y="1220" width="450" height="320" fill="white" stroke="black" stroke-width="1.3"/><path d="M575 1264h450" fill="none" stroke="black" stroke-width="1.3" />
+<text x="800" y="1248" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">Quarto</text>
+<text x="590" y="1291" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  id: Long</text>
+<text x="590" y="1315" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  numIdentificacao: Integer</text>
+<text x="590" y="1339" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  andar: Integer</text>
+<text x="590" y="1363" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  capMax: Integer</text>
+<text x="590" y="1387" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  situacao: SituacaoQuarto</text>
+<text x="590" y="1411" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  tipo: TipoQuarto</text>
+<text x="590" y="1435" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  pacientesHospitalizados: List&lt;Paciente&gt;</text>
+<path d="M575 1450h450" fill="none" stroke="black" stroke-width="1.3" />
+<text x="590" y="1477" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  possuiVaga(): boolean</text>
+<text x="590" y="1501" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  ocupar(Paciente): void</text>
+<text x="590" y="1525" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  liberar(Paciente): void</text>
 </g>
-<path d="M800 1148V1220" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="810" y="1170" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >0..*</text>
-<text x="810" y="1212" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >1</text>
-<text x="716" y="1190" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >ocupa</text>
-<g id="ProcedimentoCirurgico"><rect x="1090" y="900" width="460" height="344" fill="white" stroke="#096963" stroke-width="1.6"/><rect x="1090" y="900" width="460" height="44" fill="#096963"/><text x="1105" y="929" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >ProcedimentoCirurgico</text>
-<text x="1105" y="971" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  salaCirurgica: SalaCirurgica</text>
-<text x="1105" y="995" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  descricao: String</text>
-<text x="1105" y="1019" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  tipoCirurgia: String</text>
-<text x="1105" y="1043" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  obsPreOperatorias: String</text>
-<text x="1105" y="1067" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  obsPosOperatorias: String</text>
-<text x="1105" y="1091" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  dataHoraPrevista: LocalDateTime</text>
-<text x="1105" y="1115" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  dataHoraEfetiva: LocalDateTime</text>
-<text x="1105" y="1139" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  status: StatusProcedimento</text>
-<path d="M1090 1154h460" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="1105" y="1181" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  iniciar(): void</text>
-<text x="1105" y="1205" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  concluir(): void</text>
-<text x="1105" y="1229" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  cancelar(): void</text>
+<path d="M800 1148V1220" fill="none" stroke="black" stroke-width="1.3" />
+<text x="810" y="1170" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >0..*</text>
+<text x="810" y="1212" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >1</text>
+<text x="716" y="1190" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >ocupa</text>
+<g id="ProcedimentoCirurgico"><rect x="1090" y="900" width="460" height="344" fill="white" stroke="black" stroke-width="1.3"/><path d="M1090 944h460" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1320" y="928" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">ProcedimentoCirurgico</text>
+<text x="1105" y="971" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  salaCirurgica: SalaCirurgica</text>
+<text x="1105" y="995" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  descricao: String</text>
+<text x="1105" y="1019" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  tipoCirurgia: String</text>
+<text x="1105" y="1043" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  obsPreOperatorias: String</text>
+<text x="1105" y="1067" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  obsPosOperatorias: String</text>
+<text x="1105" y="1091" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  dataHoraPrevista: LocalDateTime</text>
+<text x="1105" y="1115" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  dataHoraEfetiva: LocalDateTime</text>
+<text x="1105" y="1139" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  status: StatusProcedimento</text>
+<path d="M1090 1154h460" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1105" y="1181" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  iniciar(): void</text>
+<text x="1105" y="1205" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  concluir(): void</text>
+<text x="1105" y="1229" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  cancelar(): void</text>
 </g>
-<g id="SalaCirurgica"><rect x="1090" y="1330" width="460" height="176" fill="white" stroke="#096963" stroke-width="1.6"/><rect x="1090" y="1330" width="460" height="44" fill="#096963"/><text x="1105" y="1359" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >SalaCirurgica</text>
-<text x="1105" y="1401" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  id: Long</text>
-<text x="1105" y="1425" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  nome: String</text>
-<text x="1105" y="1449" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  ativa: boolean</text>
-<path d="M1090 1464h460" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="1105" y="1491" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  isAtiva(): boolean</text>
+<g id="SalaCirurgica"><rect x="1090" y="1330" width="460" height="176" fill="white" stroke="black" stroke-width="1.3"/><path d="M1090 1374h460" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1320" y="1358" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">SalaCirurgica</text>
+<text x="1105" y="1401" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  id: Long</text>
+<text x="1105" y="1425" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  nome: String</text>
+<text x="1105" y="1449" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  ativa: boolean</text>
+<path d="M1090 1464h460" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1105" y="1491" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  isAtiva(): boolean</text>
 </g>
-<path d="M1320 1244V1330" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="1330" y="1266" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >0..*</text>
-<text x="1330" y="1322" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >1</text>
-<text x="1235" y="1295" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >reserva</text>
-<g id="AtendimentoEmergencia"><rect x="1615" y="900" width="485" height="200" fill="white" stroke="#096963" stroke-width="1.6"/><rect x="1615" y="900" width="485" height="44" fill="#096963"/><text x="1630" y="929" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >AtendimentoEmergencia</text>
-<text x="1630" y="971" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  prioridade: PrioridadeEmergencia</text>
-<text x="1630" y="995" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >−  status: StatusEmergencia</text>
-<path d="M1615 1010h485" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="1630" y="1037" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  iniciar(): void</text>
-<text x="1630" y="1061" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  concluir(): void</text>
-<text x="1630" y="1085" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >+  estaAguardando(): boolean</text>
+<path d="M1320 1244V1330" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1330" y="1266" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >0..*</text>
+<text x="1330" y="1322" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >1</text>
+<text x="1235" y="1295" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >reserva</text>
+<g id="AtendimentoEmergencia"><rect x="1615" y="900" width="485" height="200" fill="white" stroke="black" stroke-width="1.3"/><path d="M1615 944h485" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1857.5" y="928" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">AtendimentoEmergencia</text>
+<text x="1630" y="971" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  prioridade: PrioridadeEmergencia</text>
+<text x="1630" y="995" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >−  status: StatusEmergencia</text>
+<path d="M1615 1010h485" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1630" y="1037" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  iniciar(): void</text>
+<text x="1630" y="1061" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  concluir(): void</text>
+<text x="1630" y="1085" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >+  estaAguardando(): boolean</text>
 </g>
-<g id="PrioridadeEmergencia"><rect x="1615" y="1165" width="485" height="86" fill="white" stroke="#435985" stroke-width="1.6"/><rect x="1615" y="1165" width="485" height="44" fill="#435985"/><text x="1630" y="1194" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >«enum»  PrioridadeEmergencia</text>
-<text x="1630" y="1236" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >BAIXA   ·   MODERADA   ·   ALTA   ·   CRITICA</text>
+<g id="PrioridadeEmergencia"><rect x="1615" y="1165" width="485" height="86" fill="white" stroke="black" stroke-width="1.3"/><path d="M1615 1209h485" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1857.5" y="1181" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="black" text-anchor="middle">«enum»</text>
+<text x="1857.5" y="1201" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">PrioridadeEmergencia</text>
+<text x="1630" y="1236" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >BAIXA   ·   MODERADA   ·   ALTA   ·   CRITICA</text>
 </g>
-<g id="StatusEmergencia"><rect x="1615" y="1300" width="485" height="110" fill="white" stroke="#435985" stroke-width="1.6"/><rect x="1615" y="1300" width="485" height="44" fill="#435985"/><text x="1630" y="1329" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >«enum»  StatusEmergencia</text>
-<text x="1630" y="1371" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >AGUARDANDO_AVALIACAO</text>
-<text x="1630" y="1395" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >EM_ATENDIMENTO   ·   CONCLUIDO</text>
+<g id="StatusEmergencia"><rect x="1615" y="1300" width="485" height="110" fill="white" stroke="black" stroke-width="1.3"/><path d="M1615 1344h485" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1857.5" y="1316" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="black" text-anchor="middle">«enum»</text>
+<text x="1857.5" y="1336" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">StatusEmergencia</text>
+<text x="1630" y="1371" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >AGUARDANDO_AVALIACAO</text>
+<text x="1630" y="1395" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >EM_ATENDIMENTO   ·   CONCLUIDO</text>
 </g>
-<g id="StatusConsulta"><rect x="60" y="1580" width="450" height="176" fill="white" stroke="#435985" stroke-width="1.6"/><rect x="60" y="1580" width="450" height="44" fill="#435985"/><text x="75" y="1609" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >«enum»  StatusConsulta</text>
-<text x="75" y="1651" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >AGENDADA   ·   CONFIRMADA</text>
-<text x="75" y="1675" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >EM_ATENDIMENTO   ·   CONCLUIDA</text>
-<text x="75" y="1699" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >CANCELADA   ·   NAO_COMPARECEU</text>
-<path d="M60 1714h450" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="75" y="1741" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >podeIrPara(StatusConsulta): boolean</text>
+<g id="StatusConsulta"><rect x="60" y="1580" width="450" height="176" fill="white" stroke="black" stroke-width="1.3"/><path d="M60 1624h450" fill="none" stroke="black" stroke-width="1.3" />
+<text x="285" y="1596" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="black" text-anchor="middle">«enum»</text>
+<text x="285" y="1616" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">StatusConsulta</text>
+<text x="75" y="1651" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >AGENDADA   ·   CONFIRMADA</text>
+<text x="75" y="1675" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >EM_ATENDIMENTO   ·   CONCLUIDA</text>
+<text x="75" y="1699" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >CANCELADA   ·   NAO_COMPARECEU</text>
+<path d="M60 1714h450" fill="none" stroke="black" stroke-width="1.3" />
+<text x="75" y="1741" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >podeIrPara(StatusConsulta): boolean</text>
 </g>
-<g id="TipoQuarto"><rect x="575" y="1580" width="450" height="86" fill="white" stroke="#435985" stroke-width="1.6"/><rect x="575" y="1580" width="450" height="44" fill="#435985"/><text x="590" y="1609" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >«enum»  TipoQuarto</text>
-<text x="590" y="1651" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >ENFERMARIA   ·   APARTAMENTO   ·   UTI</text>
+<g id="TipoQuarto"><rect x="575" y="1580" width="450" height="86" fill="white" stroke="black" stroke-width="1.3"/><path d="M575 1624h450" fill="none" stroke="black" stroke-width="1.3" />
+<text x="800" y="1596" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="black" text-anchor="middle">«enum»</text>
+<text x="800" y="1616" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">TipoQuarto</text>
+<text x="590" y="1651" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >ENFERMARIA   ·   APARTAMENTO   ·   UTI</text>
 </g>
-<g id="SituacaoQuarto"><rect x="1090" y="1580" width="460" height="86" fill="white" stroke="#435985" stroke-width="1.6"/><rect x="1090" y="1580" width="460" height="44" fill="#435985"/><text x="1105" y="1609" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >«enum»  SituacaoQuarto</text>
-<text x="1105" y="1651" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >DISPONIVEL   ·   OCUPADO</text>
+<g id="SituacaoQuarto"><rect x="1090" y="1580" width="460" height="86" fill="white" stroke="black" stroke-width="1.3"/><path d="M1090 1624h460" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1320" y="1596" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="black" text-anchor="middle">«enum»</text>
+<text x="1320" y="1616" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">SituacaoQuarto</text>
+<text x="1105" y="1651" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >DISPONIVEL   ·   OCUPADO</text>
 </g>
-<g id="StatusProcedimento"><rect x="1615" y="1580" width="485" height="110" fill="white" stroke="#435985" stroke-width="1.6"/><rect x="1615" y="1580" width="485" height="44" fill="#435985"/><text x="1630" y="1609" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >«enum»  StatusProcedimento</text>
-<text x="1630" y="1651" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >AGENDADO   ·   EM_ANDAMENTO</text>
-<text x="1630" y="1675" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#18334b" >CONCLUIDO   ·   CANCELADO</text>
+<g id="StatusProcedimento"><rect x="1615" y="1580" width="485" height="110" fill="white" stroke="black" stroke-width="1.3"/><path d="M1615 1624h485" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1857.5" y="1596" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="black" text-anchor="middle">«enum»</text>
+<text x="1857.5" y="1616" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">StatusProcedimento</text>
+<text x="1630" y="1651" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >AGENDADO   ·   EM_ANDAMENTO</text>
+<text x="1630" y="1675" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >CONCLUIDO   ·   CANCELADO</text>
 </g>
-<g id="IllegalStateException"><rect x="825" y="1740" width="510" height="44" fill="white" stroke="#89442d" stroke-width="1.6"/><rect x="825" y="1740" width="510" height="44" fill="#89442d"/><text x="840" y="1769" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >IllegalStateException</text>
+<g id="IllegalStateException"><rect x="825" y="1740" width="510" height="44" fill="white" stroke="black" stroke-width="1.3"/><path d="M825 1784h510" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1080" y="1768" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">IllegalStateException</text>
 </g>
-<path d="M1080 1830V1784" fill="none" stroke="#314f68" stroke-width="2" marker-end="url(#generalizacao)"/>
-<path d="M350 1870V1830H1810V1870" fill="none" stroke="#314f68" stroke-width="2" />
-<path d="M1080 1870V1830" fill="none" stroke="#314f68" stroke-width="2" />
-<g id="AtendimentoIndisponivelException"><rect x="60" y="1870" width="580" height="44" fill="white" stroke="#89442d" stroke-width="1.6"/><rect x="60" y="1870" width="580" height="44" fill="#89442d"/><text x="75" y="1899" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >AtendimentoIndisponivelException</text>
+<path d="M1080 1830V1784" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#generalizacao)"/>
+<path d="M350 1870V1830H1810V1870" fill="none" stroke="black" stroke-width="1.3" />
+<path d="M1080 1870V1830" fill="none" stroke="black" stroke-width="1.3" />
+<g id="AtendimentoIndisponivelException"><rect x="60" y="1870" width="580" height="44" fill="white" stroke="black" stroke-width="1.3"/><path d="M60 1914h580" fill="none" stroke="black" stroke-width="1.3" />
+<text x="350" y="1898" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">AtendimentoIndisponivelException</text>
 </g>
-<g id="ProfissionalIncompativelException"><rect x="790" y="1870" width="580" height="44" fill="white" stroke="#89442d" stroke-width="1.6"/><rect x="790" y="1870" width="580" height="44" fill="#89442d"/><text x="805" y="1899" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >ProfissionalIncompativelException</text>
+<g id="ProfissionalIncompativelException"><rect x="790" y="1870" width="580" height="44" fill="white" stroke="black" stroke-width="1.3"/><path d="M790 1914h580" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1080" y="1898" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">ProfissionalIncompativelException</text>
 </g>
-<g id="QuartoSemVagasException"><rect x="1520" y="1870" width="580" height="44" fill="white" stroke="#89442d" stroke-width="1.6"/><rect x="1520" y="1870" width="580" height="44" fill="#89442d"/><text x="1535" y="1899" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="white" >QuartoSemVagasException</text>
+<g id="QuartoSemVagasException"><rect x="1520" y="1870" width="580" height="44" fill="white" stroke="black" stroke-width="1.3"/><path d="M1520 1914h580" fill="none" stroke="black" stroke-width="1.3" />
+<text x="1810" y="1898" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="black" text-anchor="middle">QuartoSemVagasException</text>
 </g>
-<path d="M60 210H28V1558H552V1345H575" fill="none" stroke="#314f68" stroke-width="2" />
-<text x="33" y="197" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#18334b" >0..*</text>
-<text x="504" y="1549" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#18334b" >0..1</text>
-<text x="200" y="1549" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#18334b" >ocupação atual</text>
+<path d="M60 210H28V1558H552V1345H575" fill="none" stroke="black" stroke-width="1.3" />
+<text x="33" y="197" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="black" >0..*</text>
+<text x="504" y="1549" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="black" >0..1</text>
+<text x="200" y="1549" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="black" >ocupação atual</text>
 </svg>

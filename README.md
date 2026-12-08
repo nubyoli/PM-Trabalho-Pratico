@@ -18,6 +18,10 @@ Não foi acrescentada autenticação. Aplicação educacional, limitada por padr
 
 ## Banco de dados
 
+O grupo escolheu o **H2 em arquivo** como banco relacional padrão. O modelo relacional permite associar cada internação a um paciente, a um profissional e a um quarto por meio de chaves estrangeiras. Com o Spring Data JPA, a aplicação registra a alta e libera o leito na mesma transação. Se uma dessas operações falhar, a transação pode ser revertida para manter o histórico e a ocupação consistentes.
+
+O H2 funciona dentro da aplicação e grava os dados em disco. Isso permite ao grupo e ao avaliador executar o sistema localmente sem instalar um servidor de banco separado. O teste `PersistenciaTest` confirma que os cadastros e a consulta continuam disponíveis depois de fechar a aplicação e reabri-la com o mesmo arquivo.
+
 | Perfil | Banco | Finalidade |
 |---|---|---|
 | `dev` | H2 em memória | Desenvolvimento independente; dados descartados ao encerrar |

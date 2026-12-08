@@ -10,7 +10,7 @@
 | 3 | Cadastros/listagens nos endpoints existentes | `CadastroTelaController` delega aos controladores existentes, com validação nos serviços |
 | 3 | Emergência e fila por prioridade | `emergencias.html`, endpoints existentes, `EmergenciaTest` |
 | 3 | Banco persistente e reinício | Perfis `persistente` e `postgres`; `PersistenciaTest` verifica H2 em arquivo |
-| 3 | Manter H2 atual para outros blocos | Perfil `dev` padrão, independente do persistente |
+| 3 | Manter H2 atual para outros blocos | Perfil `dev` opcional em memória. O padrão é `persistente` (H2 em arquivo) |
 | 4 | Histórico por paciente | `/telas/historico/{id}`, `IndicadoresService.filtrar` e endpoint original de histórico |
 | 4 | Consultas por profissional | `GET /consultas?profissionalId=` e filtro da agenda |
 | 4 | Atendimentos por situação | `/atendimentos? situacao=`, `/telas/atendimentos` |
